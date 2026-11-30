@@ -5,6 +5,15 @@
 # https://translate.discourse.org/
 
 sv:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          discourse_category_experts: "Kategoriexperter i Discourse"
+      web_hooks:
+        post_event:
+          category_experts_approved: "Inlägg markeras som kategoriexpertinlägg"
+          category_experts_unapproved: "Inlägg avmarkeras som kategoriexpertinlägg"
   js:
     category_experts:
       title: "Kategoriexperter"
@@ -22,6 +31,9 @@ sv:
       approve: "Godkänn"
       unapprove: "Icke-godkänn kategoriexperts inlägg"
       ask_category_expert: "Be en kategoriexpert att svara"
+      auto_tagging:
+        title: "Automatisk taggning"
+        description: "Den här taggen läggs automatiskt till i ämnen när ett godkänt kategoriexpertinlägg skapas. Lämna taggen tom om du vill inaktivera den automatiska taggningen."
       manage_endorsements:
         title: "Rekommendera användare"
         subtitle: "Vad är %{username}:s styrkor?"
