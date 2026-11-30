@@ -40,11 +40,11 @@ end
 # Table name: category_expert_endorsements
 #
 #  id               :bigint           not null, primary key
-#  user_id          :integer          not null
-#  endorsed_user_id :integer          not null
-#  category_id      :integer          not null
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
+#  category_id      :integer          not null
+#  endorsed_user_id :integer          not null
+#  user_id          :integer          not null
 #
 # Indexes
 #

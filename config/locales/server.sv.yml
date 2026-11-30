@@ -7,6 +7,8 @@
 sv:
   site_settings:
     enable_category_experts: "Aktivera tillägg för kategoriexperter"
+    first_post_can_be_considered_expert_post: "Det första inlägget kan räknas som ett expertinlägg"
+    show_category_expert_advanced_search_filters: "Visa kategoriexpertfilter i avancerad sökning"
     category_expert_suggestion_threshold: "Föreslå kategoriexperter efter så här många rekommendationer."
     category_experts_posts_require_approval: "Inlägg från kategoriexperter kräver personalgodkännande för expertutmärkelse."
     send_category_experts_reminder_pms: "Skicka PM till kategoriexperter som påminnelse om att svara på obesvarade frågor"
