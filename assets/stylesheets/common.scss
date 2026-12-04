@@ -1,20 +1,30 @@
-.category-expert-existing-endorsements {
-  font-size: var(--font-down-2);
-
-  .category-expert-endorse-edit {
-    display: inline-block;
-    width: unset;
-    min-width: unset;
-    padding: 2px;
-    color: var(--tertiary);
-    cursor: pointer;
-    font-weight: bold;
-    text-decoration: underline;
-  }
+.category-expert-endorse-btn {
+  position: relative;
 }
 
-.user-card .first-row .usercard-controls .category-expert-endorse-edit,
-.group-card .first-row .usercard-controls .category-expert-endorse-edit {
+.category-expert-endorse-count {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.15em;
+  inset-inline-end: 0.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1rem;
+  padding: 0 0.2em;
+  box-sizing: border-box;
+  border-radius: 999px;
+  outline: 2px solid var(--secondary);
+  background: var(--tertiary);
+  color: var(--secondary);
+  font-size: var(--font-down-3);
+  font-weight: bold;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.user-card .first-row .usercard-controls .category-expert-endorse-btn,
+.group-card .first-row .usercard-controls .category-expert-endorse-btn {
   width: unset;
   min-width: unset;
 }

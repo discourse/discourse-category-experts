@@ -84,9 +84,10 @@ acceptance("Discourse Category Experts - Has endorsement", function (needs) {
     await click(".topic-map__users-trigger");
     await click('a[data-user-card="charlie"]');
 
-    assert.dom(".category-expert-existing-endorsements").exists({ count: 1 });
+    assert.dom(".category-expert-endorse-btn").exists({ count: 1 });
+    assert.dom(".category-expert-endorse-count").hasText("+1");
 
-    await click(".category-expert-endorse-edit");
+    await click(".category-expert-endorse-btn");
 
     const checkboxes = findAll(".category-experts-endorsement-row input");
     assert.strictEqual(checkboxes.length, 2);

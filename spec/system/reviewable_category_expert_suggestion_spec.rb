@@ -26,7 +26,15 @@ describe "Reviewables - Category expert suggestion" do
     find(".category-endorsement-checkbox").click
     modal.click_primary_button
 
-    expect(page).to have_content(I18n.t("js.category_experts.existing_endorsements", count: 1))
+    expect(page).to have_css(
+      ".category-expert-endorse-btn .category-expert-endorse-count",
+      text: "+1",
+    )
+    expect(page).to have_css(".category-expert-endorse-btn .d-icon-thumbs-up")
+
+    endorsement_button = find(".category-expert-endorse-btn")
+    expect(endorsement_button["aria-label"]).to eq(I18n.t("js.category_experts.edit"))
+    expect(endorsement_button).to have_no_css(".d-button-label")
 
     reviewable = ReviewableCategoryExpertSuggestion.find_by(created_by: current_user)
     expect(reviewable.status).to eq("pending")

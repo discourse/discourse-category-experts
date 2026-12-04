@@ -12,6 +12,8 @@ register_asset "stylesheets/common.scss"
 enabled_site_setting :enable_category_experts
 
 after_initialize do
+  require_relative "app/serializers/category_expert_endorsement_serializer"
+
   WebHookEventType.const_set(:CATEGORY_EXPERTS_APPROVED, 30_478)
   WebHookEventType.const_set(:CATEGORY_EXPERTS_UNAPPROVED, 30_479)
 
@@ -162,7 +164,11 @@ after_initialize do
     return unless SiteSetting.enable_category_experts
     return if !scope.current_user || scope.current_user == object
 
-    scope.current_user.given_category_expert_endorsements_for(object)
+    ActiveModel::ArraySerializer.new(
+      scope.current_user.given_category_expert_endorsements_for(object),
+      each_serializer: CategoryExpertEndorsementSerializer,
+      root: false,
+    )
   end
 
   add_to_serializer(:post, :category_expert_approved_group) do
