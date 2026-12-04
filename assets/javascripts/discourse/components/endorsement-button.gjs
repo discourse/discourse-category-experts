@@ -1,4 +1,4 @@
-/* eslint-disable ember/no-classic-components, ember/no-side-effects */
+/* eslint-disable ember/no-classic-components */
 import Component from "@ember/component";
 import { action, computed } from "@ember/object";
 import { service } from "@ember/service";
@@ -40,13 +40,30 @@ export default class EndorsementButton extends Component {
   get endorsements() {
     let category_ids = this.categoriesAllowingEndorsements.map((c) => c.id);
 
-    let endorsements = this.user?.category_expert_endorsements?.filter(
-      (endorsement) => {
-        return category_ids.includes(endorsement.category_id);
-      }
+    return (this.user?.category_expert_endorsements || []).filter(
+      (endorsement) => category_ids.includes(endorsement.category_id)
     );
-    this.set("endorsementsCount", endorsements.length);
-    return endorsements;
+  }
+
+  @computed("endorsements")
+  get endorsementsCount() {
+    return this.endorsements.length;
+  }
+
+  @computed("endorsementsCount")
+  get endorsementButtonLabel() {
+    return this.endorsementsCount
+      ? i18n("category_experts.edit")
+      : i18n("category_experts.endorse");
+  }
+
+  @computed("endorsementsCount")
+  get endorsementButtonTitle() {
+    return this.endorsementsCount
+      ? i18n("category_experts.existing_endorsements", {
+          count: this.endorsementsCount,
+        })
+      : i18n("category_experts.endorse");
   }
 
   @action
@@ -74,25 +91,22 @@ export default class EndorsementButton extends Component {
 
   <template>
     {{#unless this.disabled}}
-      {{#if this.endorsements}}
-        <div class="category-expert-existing-endorsements">
-          {{i18n
-            "category_experts.existing_endorsements"
-            count=this.endorsementsCount
-          }}
-          <DButton
-            @action={{this.openEndorsementModal}}
-            class="btn-flat category-expert-endorse-edit"
-            @label="category_experts.edit"
-          />
-        </div>
-      {{else}}
-        <DButton
-          @action={{this.openEndorsementModal}}
-          class="btn-default category-expert-endorse-btn"
-          @label="category_experts.endorse"
-        />
-      {{/if}}
+      <DButton
+        @action={{this.openEndorsementModal}}
+        class="btn-default category-expert-endorse-btn"
+        @icon="thumbs-up"
+        @translatedAriaLabel={{this.endorsementButtonLabel}}
+        @translatedTitle={{this.endorsementButtonTitle}}
+      >
+        <span aria-hidden="true">
+          &#8203;
+        </span>
+        {{#if this.endorsementsCount}}
+          <span class="category-expert-endorse-count">
+            +{{this.endorsementsCount}}
+          </span>
+        {{/if}}
+      </DButton>
     {{/unless}}
   </template>
 }
