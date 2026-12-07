@@ -8,6 +8,9 @@ import PluginOutlet from "discourse/components/plugin-outlet";
 import lazyHash from "discourse/helpers/lazy-hash";
 import { i18n } from "discourse-i18n";
 
+const hasTerm = (searchTerm, term) =>
+  (searchTerm || "").split(/\s+/).includes(term);
+
 @tagName("div")
 @classNames(
   "advanced-search-options-below-outlet",
@@ -44,6 +47,7 @@ export default class CategoryExpertsSearchFields extends Component {
               @name="inside-category-experts-search-fields"
               @connectorTagName="div"
               @outletArgs={{lazyHash
+                searchTerm=this.searchTerm
                 searchedTerms=this.searchedTerms
                 onChangeSearchedTermField=this.onChangeSearchedTermField
               }}
@@ -55,7 +59,7 @@ export default class CategoryExpertsSearchFields extends Component {
                 @type="checkbox"
                 class="with-category-expert-response"
                 @checked={{readonly
-                  this.searchedTerms.withCategoryExpertResponse
+                  (hasTerm this.searchTerm "with:category_expert_response")
                 }}
                 {{on
                   "change"
@@ -76,7 +80,7 @@ export default class CategoryExpertsSearchFields extends Component {
                   @type="checkbox"
                   class="is-category-expert-question"
                   @checked={{readonly
-                    this.searchedTerms.isCategoryExpertQuestion
+                    (hasTerm this.searchTerm "is:category_expert_question")
                   }}
                   {{on
                     "change"
@@ -96,7 +100,7 @@ export default class CategoryExpertsSearchFields extends Component {
                   @type="checkbox"
                   class="without-category-expert-post"
                   @checked={{readonly
-                    this.searchedTerms.withoutCategoryExpertPost
+                    (hasTerm this.searchTerm "without:category_expert_post")
                   }}
                   {{on
                     "change"
@@ -117,7 +121,9 @@ export default class CategoryExpertsSearchFields extends Component {
                 <Input
                   @type="checkbox"
                   class="with-unapproved-post"
-                  @checked={{readonly this.searchedTerms.withUnapprovedPost}}
+                  @checked={{readonly
+                    (hasTerm this.searchTerm "with:unapproved_ce_post")
+                  }}
                   {{on
                     "change"
                     (fn
