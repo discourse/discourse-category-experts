@@ -22,7 +22,6 @@ describe "Category Experts Auto Tagging" do
     SiteSetting.enable_category_experts = true
     SiteSetting.tagging_enabled = true
     SiteSetting.category_experts_posts_require_approval = false
-    SiteSetting.enable_simplified_category_creation = true
   end
 
   describe "configuring auto-tag in category settings" do

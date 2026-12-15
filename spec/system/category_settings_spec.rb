@@ -12,7 +12,6 @@ describe "Category Experts Category Settings" do
 
   before do
     SiteSetting.enable_category_experts = true
-    SiteSetting.enable_simplified_category_creation = true
     sign_in(admin)
   end
 
