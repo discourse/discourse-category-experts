@@ -6,6 +6,7 @@ import { action } from "@ember/object";
 import { classNames, tagName } from "@ember-decorators/component";
 import PluginOutlet from "discourse/components/plugin-outlet";
 import lazyHash from "discourse/helpers/lazy-hash";
+import { replaceSearchTermFilter } from "discourse/lib/search";
 import { i18n } from "discourse-i18n";
 
 const hasTerm = (searchTerm, term) =>
@@ -33,8 +34,14 @@ export default class CategoryExpertsSearchFields extends Component {
   }
 
   @action
-  onChangeCheckBox(path, func, event) {
-    this.onChangeSearchedTermField(path, func, event.target.checked);
+  onChangeCheckBox(term, event) {
+    this.onChangeSearchTerm(
+      replaceSearchTermFilter(
+        this.searchTerm,
+        new RegExp(`^${term}$`),
+        event.target.checked && term
+      )
+    );
   }
 
   <template>
@@ -48,8 +55,7 @@ export default class CategoryExpertsSearchFields extends Component {
               @connectorTagName="div"
               @outletArgs={{lazyHash
                 searchTerm=this.searchTerm
-                searchedTerms=this.searchedTerms
-                onChangeSearchedTermField=this.onChangeSearchedTermField
+                onChangeSearchTerm=this.onChangeSearchTerm
               }}
             />
           </span>
@@ -63,11 +69,7 @@ export default class CategoryExpertsSearchFields extends Component {
                 }}
                 {{on
                   "change"
-                  (fn
-                    this.onChangeCheckBox
-                    "withCategoryExpertResponse"
-                    "updateWithCategoryExpertResponse"
-                  )
+                  (fn this.onChangeCheckBox "with:category_expert_response")
                 }}
               />
               {{i18n "category_experts.search.expert_response"}}
@@ -84,11 +86,7 @@ export default class CategoryExpertsSearchFields extends Component {
                   }}
                   {{on
                     "change"
-                    (fn
-                      this.onChangeCheckBox
-                      "isCategoryExpertQuestion"
-                      "updateIsCategoryExpertQuestion"
-                    )
+                    (fn this.onChangeCheckBox "is:category_expert_question")
                   }}
                 />
                 {{i18n "category_experts.search.question"}}
@@ -104,11 +102,7 @@ export default class CategoryExpertsSearchFields extends Component {
                   }}
                   {{on
                     "change"
-                    (fn
-                      this.onChangeCheckBox
-                      "withoutCategoryExpertPost"
-                      "updateWithoutCategoryExpertPost"
-                    )
+                    (fn this.onChangeCheckBox "without:category_expert_post")
                   }}
                 />
                 {{i18n "category_experts.search.without_post"}}
@@ -126,11 +120,7 @@ export default class CategoryExpertsSearchFields extends Component {
                   }}
                   {{on
                     "change"
-                    (fn
-                      this.onChangeCheckBox
-                      "withUnapprovedPost"
-                      "updateWithUnapprovedPost"
-                    )
+                    (fn this.onChangeCheckBox "with:unapproved_ce_post")
                   }}
                 />
                 {{i18n "category_experts.search.unapproved_post"}}
